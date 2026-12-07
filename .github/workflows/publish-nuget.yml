@@ -15,7 +15,7 @@ jobs:
       actions: read
     outputs:
       version: ${{ steps.version.outputs.version }}
-      release-tag: ${{ steps.version.outputs.release-tag }}
+      release-tag: nuget/OfficeCLI/${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,16 +25,7 @@ jobs:
           global-json-file: global.json
       - name: Resolve package version
         id: version
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $createdAt = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" --jq .created_at
-          if ($LASTEXITCODE -ne 0) { throw 'Cannot read the original workflow run date.' }
-          $date = [DateTimeOffset]::Parse($createdAt).UtcDateTime.ToString('yyyyMMdd')
-          $version = "999.$date.$env:GITHUB_RUN_NUMBER"
-          "version=$version" >> $env:GITHUB_OUTPUT
-          "release-tag=nuget/OfficeCLI/$version" >> $env:GITHUB_OUTPUT
+        uses: Sylinko/nuget-feed/version@v1
       - name: Pack upstream and platform apphosts
         shell: pwsh
         env:

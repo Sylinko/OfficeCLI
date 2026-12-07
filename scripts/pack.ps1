@@ -17,7 +17,7 @@ function Invoke-Dotnet([string] $Name, [string[]] $Arguments) {
     Write-Host "Completed $Name; log: $log"
 }
 
-if ($Version -notmatch '^999\.[0-9]+\.[0-9]+$') { throw 'Use 999.YYYYMMDD.CI_RUN_NUMBER, or 999.0.0 for a local draft.' }
+if ($Version -notmatch '^999\.[0-9]+\.[0-9]+(?:-sylinko)?$') { throw 'Use 999.YYYYMMDD.CI_RUN_NUMBER-sylinko, or 999.0.0 for a local draft.' }
 [xml] $upstream = Get-Content $project -Raw
 if ($upstream.Project.PropertyGroup.TargetFramework -ne 'net10.0' -or $upstream.Project.PropertyGroup.AssemblyName -ne 'officecli') {
     throw 'The upstream target framework or assembly name changed; review the packaging contract.'

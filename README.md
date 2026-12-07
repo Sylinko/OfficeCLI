@@ -42,7 +42,7 @@ managed dependencies would defeat the intended sharing.
 ## Consumer integration
 
 ```xml
-<PackageReference Include="OfficeCLI" Version="[999.YYYYMMDD.RUN_NUMBER]" />
+<PackageReference Include="OfficeCLI" Version="[999.YYYYMMDD.RUN_NUMBER-sylinko]" />
 ```
 
 Launch the adjacent `officecli.exe` on Windows or `officecli` on Unix using
@@ -135,8 +135,8 @@ changes its Apple toolchain. The other four RID jobs retain the ordinary .NET sm
    the fine-grained token needs access to `Sylinko/nuget-feed`, Metadata read,
    Contents read/write and Pull requests read/write. The producer's release is
    uploaded with its automatic `GITHUB_TOKEN` and `contents: write` permission.
-4. Run **Publish NuGet** manually on `main`. It uses the workflow's original UTC
-   creation date and CI run number to produce `999.YYYYMMDD.RUN_NUMBER`. The wrapper
+4. Run **Publish NuGet** manually on `main`. It calls `Sylinko/nuget-feed/version@v1` with the workflow's original UTC
+   creation date and CI run number to produce `999.YYYYMMDD.RUN_NUMBER-sylinko`. The wrapper
    version is separate from upstream `Version`/AssemblyVersion. The package is
    built once, tested on all five supported RIDs, then published through
    `Sylinko/nuget-feed@v1`. This creates a GitHub Release and a feed PR.
